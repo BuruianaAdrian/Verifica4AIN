@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class HelloController {
+public class Controller {
     @FXML
     public TextField ISBN;
     @FXML

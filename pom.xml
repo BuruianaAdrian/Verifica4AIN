@@ -61,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.verifica_buruianaadrian/com.example.verifica_buruianaadrian.HelloApplication
+                                com.example.verifica_buruianaadrian/com.example.verifica_buruianaadrian.StartApp
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
