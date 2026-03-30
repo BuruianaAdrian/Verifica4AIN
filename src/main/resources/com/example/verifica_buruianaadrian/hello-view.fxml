@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.verifica_buruianaadrian.controller.Controller">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="585.0" prefWidth="893.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.verifica_buruianaadrian.controller.Controller">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" maxWidth="291.0" minWidth="10.0" prefWidth="210.0" />
     <ColumnConstraints hgrow="SOMETIMES" maxWidth="421.0" minWidth="10.0" prefWidth="390.0" />
@@ -11,11 +11,12 @@
   <rowConstraints>
     <RowConstraints maxHeight="68.0" minHeight="10.0" prefHeight="59.0" vgrow="SOMETIMES" />
     <RowConstraints maxHeight="159.0" minHeight="10.0" prefHeight="85.0" vgrow="SOMETIMES" />
-    <RowConstraints maxHeight="303.0" minHeight="10.0" prefHeight="255.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="431.19999999999993" minHeight="10.0" prefHeight="424.2" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="303.0" minHeight="10.0" prefHeight="117.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
       <TextField fx:id="ISBN" promptText="Inserisci ISBN" />
-      <TextArea fx:id="textArea" prefHeight="133.0" prefWidth="343.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <TextArea fx:id="textArea" prefHeight="360.0" prefWidth="461.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
       <Button mnemonicParsing="false" onAction="#assegna" text="Assegna posizione libro " GridPane.rowIndex="1" />
       <GridPane prefHeight="82.0" prefWidth="390.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
         <columnConstraints>
@@ -33,17 +34,18 @@
       </GridPane>
       <GridPane GridPane.rowIndex="2">
         <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="149.0" minWidth="10.0" prefWidth="145.0" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="110.0" minWidth="10.0" prefWidth="65.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="170.6" minWidth="10.0" prefWidth="170.6" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="123.4" minWidth="10.0" prefWidth="89.4" />
         </columnConstraints>
         <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="287.8" minHeight="10.0" prefHeight="44.39998092651368" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="243.40001907348633" minHeight="0.0" prefHeight="47.60000000000001" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="364.3999847412109" minHeight="10.0" prefHeight="50.400000000000006" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="324.79998474121095" minHeight="10.0" prefHeight="292.8" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <Button fx:id="oISBN" mnemonicParsing="false" text="Libri per  ISBN" />
-            <Button fx:id="titolo" mnemonicParsing="false" text="Libri per titolo" GridPane.rowIndex="1" />
+            <Button fx:id="titolo" mnemonicParsing="false" onAction="#ordinamentoPerTitolo" text="Libri per titolo" GridPane.rowIndex="1" />
             <Button fx:id="posizione" mnemonicParsing="false" text="Libri per posizione" GridPane.rowIndex="2" />
          </children>
       </GridPane>

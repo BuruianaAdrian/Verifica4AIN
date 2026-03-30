@@ -31,12 +31,12 @@ public class Controller {
     public Button posizione;
 
     ArrayList<Scaffale> listScaffali;
-    ArrayList<Libro> listlibri;
+    ArrayList<Libro> listLibri;
     Biblioteca biblioteca = new Biblioteca();
 
     public void initialize(){
         listScaffali = new ArrayList<>();
-        listlibri= new ArrayList<>();
+        listLibri = new ArrayList<>();
 
         Scaffale scaffale1 = new Scaffale("1111", 1);
         listScaffali.add(scaffale1);
@@ -46,14 +46,14 @@ public class Controller {
         listScaffali.add(scaffale3);
 
 
-        Libro libro1 = new Libro("12345", "a1", "Tommy", "mr");
-        listlibri.add(libro1);
-        Libro libro2 = new Libro("123456", "a2", "Joel", "tl");
-        listlibri.add(libro2);
-        Libro libro3 = new Libro("1234567", "a3", "Ellie", "sr");
-        listlibri.add(libro3);
+        Libro libro1 = new Libro("12345", "Tommy's advanture", "Tommy", "tlou");
+        listLibri.add(libro1);
+        Libro libro2 = new Libro("123456", "The suffering of Joel", "Joel", "tlou");
+        listLibri.add(libro2);
+        Libro libro3 = new Libro("1234567", "Ellie's suffering", "Ellie", "tlou");
+        listLibri.add(libro3);
 
-        biblioteca.setListalibri(listlibri);
+        biblioteca.setListalibri(listLibri);
         biblioteca.setListascaffale(listScaffali);
 
         boxScaffale.getItems().addAll(listScaffali);
@@ -63,7 +63,7 @@ public class Controller {
         }
     }
     public Libro controlloCodice(String codiceISBN){
-        for(Libro a : listlibri){
+        for(Libro a : listLibri){
             if(codiceISBN.equals(a.getCodiceISBN())){
                 return a;
             }
@@ -71,6 +71,7 @@ public class Controller {
         return null;
     }
     public void mostraTextArea(String risultato){
+        textArea.clear();
         textArea.setText(risultato);
     }
 
@@ -92,20 +93,15 @@ public class Controller {
             }
         }
     }
-    public List<Libro> ordinamentoPerTitolo(){
-        List<Libro> ordinamento = new ArrayList<>(listlibri);
+    public void ordinamentoPerTitolo(){
+        ArrayList<Libro> ordinamento = new ArrayList<>(listLibri);
         Collections.sort(ordinamento, new ComparatorTitolo());
-        return ordinamento;
-    }
-    public void stampaOrdinamento(){
-        String risultato = "";
-        List<Libro> lista;
-
-        if(titolo.isPressed()){
-            //lista = biblioteca.ordinamentoPerTitolo();
-
+        textArea.clear();
+        for(Libro l : ordinamento){
+            textArea.appendText(l.toString() + "\n");
         }
     }
+
 
 
 }
