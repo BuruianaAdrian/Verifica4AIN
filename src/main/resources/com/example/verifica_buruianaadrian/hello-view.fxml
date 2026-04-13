@@ -44,9 +44,9 @@
             <RowConstraints maxHeight="324.79998474121095" minHeight="10.0" prefHeight="292.8" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button fx:id="oISBN" mnemonicParsing="false" text="Libri per  ISBN" />
+            <Button fx:id="bISBN" mnemonicParsing="false" onAction="#ordinamentoPerISBN" text="Libri per  ISBN" />
             <Button fx:id="titolo" mnemonicParsing="false" onAction="#ordinamentoPerTitolo" text="Libri per titolo" GridPane.rowIndex="1" />
-            <Button fx:id="posizione" mnemonicParsing="false" text="Libri per posizione" GridPane.rowIndex="2" />
+            <Button fx:id="posizione" mnemonicParsing="false" onAction="#ordinamentoPosizione" text="Libri per posizione" GridPane.rowIndex="2" />
          </children>
       </GridPane>
    </children>

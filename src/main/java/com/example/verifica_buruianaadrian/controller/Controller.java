@@ -1,9 +1,6 @@
 package com.example.verifica_buruianaadrian.controller;
 
-import com.example.verifica_buruianaadrian.model.Biblioteca;
-import com.example.verifica_buruianaadrian.model.ComparatorTitolo;
-import com.example.verifica_buruianaadrian.model.Libro;
-import com.example.verifica_buruianaadrian.model.Scaffale;
+import com.example.verifica_buruianaadrian.model.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -12,7 +9,6 @@ import javafx.scene.control.TextField;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 
 public class Controller {
     @FXML
@@ -24,7 +20,7 @@ public class Controller {
     @FXML
     public TextArea textArea;
     @FXML
-    public Button oISBN;
+    public Button bISBN;
     @FXML
     public Button titolo;
     @FXML
@@ -70,6 +66,7 @@ public class Controller {
         }
         return null;
     }
+
     public void mostraTextArea(String risultato){
         textArea.clear();
         textArea.setText(risultato);
@@ -77,9 +74,11 @@ public class Controller {
 
     public void assegna(){
         String ISBN1 = ISBN.getText();
-        Libro libro = controlloCodice(ISBN1);
-        if(libro == null){
+        Libro libro=controlloCodice(ISBN1);
+        if(libro == null) {
             textArea.setText("Codice sbagliato");
+        }else if(libro.isPosizionato(libro)){
+            textArea.setText("Libro gia posizionato");
         }else{
             Integer piano = boxPiano.getValue();
             Scaffale scaffale = boxScaffale.getValue();
@@ -102,6 +101,23 @@ public class Controller {
         }
     }
 
+    public void ordinamentoPerISBN(){
+        ArrayList<Libro> ordinamento = new ArrayList<>(listLibri);
+        Collections.sort(ordinamento, new ComparatorISBN());
+        textArea.clear();
+        for(Libro l : ordinamento){
+            textArea.appendText(l.toString() + "\n");
+        }
+    }
+
+    public void ordinamentoPosizione(){
+        ArrayList<Libro> ordinamento = new ArrayList<>(listLibri);
+        Collections.sort(ordinamento, new ComparatorPosizione());
+        textArea.clear();
+        for(Libro l : ordinamento){
+            textArea.appendText(l.toString() + "\n");
+        }
+    }
 
 
 }

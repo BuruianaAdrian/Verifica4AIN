@@ -29,7 +29,12 @@ public class Libro implements Comparable<Libro>{
                 ", NumeroPiano: " + numeroPiano + "\n" +
                 "---------------------------\n";
     }
-
+    public Boolean isPosizionato(Libro a){
+        if(a.getNumeroPiano() != 0){
+            return true;
+        }
+        return false;
+    }
     public String getCodiceISBN() {
         return codiceISBN;
     }
@@ -44,10 +49,6 @@ public class Libro implements Comparable<Libro>{
 
     public String getEditore() {
         return editore;
-    }
-
-    public Scaffale getScaffale() {
-        return scaffale;
     }
 
     public int getNumeroPiano() {
@@ -76,5 +77,9 @@ public class Libro implements Comparable<Libro>{
 
     public void setNumeroPiano(int numeroPiano) {
         this.numeroPiano = numeroPiano;
+    }
+
+    public Scaffale getScaffale() {
+        return scaffale;
     }
 }
