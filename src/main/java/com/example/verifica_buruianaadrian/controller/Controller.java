@@ -34,11 +34,11 @@ public class Controller {
         listScaffali = new ArrayList<>();
         listLibri = new ArrayList<>();
 
-        Scaffale scaffale1 = new Scaffale("1111", 1);
+        Scaffale scaffale1 = new Scaffale("1AE4R", 1);
         listScaffali.add(scaffale1);
-        Scaffale scaffale2 = new Scaffale("2222", 2);
+        Scaffale scaffale2 = new Scaffale("67UO2", 2);
         listScaffali.add(scaffale2);
-        Scaffale scaffale3 = new Scaffale("3333", 3);
+        Scaffale scaffale3 = new Scaffale("T3ET5", 3);
         listScaffali.add(scaffale3);
 
 
@@ -58,14 +58,7 @@ public class Controller {
             boxPiano.getItems().add(a.getPiano());
         }
     }
-    public Libro controlloCodice(String codiceISBN){
-        for(Libro a : listLibri){
-            if(codiceISBN.equals(a.getCodiceISBN())){
-                return a;
-            }
-        }
-        return null;
-    }
+
 
     public void mostraTextArea(String risultato){
         textArea.clear();
@@ -74,7 +67,7 @@ public class Controller {
 
     public void assegna(){
         String ISBN1 = ISBN.getText();
-        Libro libro=controlloCodice(ISBN1);
+        Libro libro = biblioteca.controlloCodice(ISBN1);
         if(libro == null) {
             textArea.setText("Codice sbagliato");
         }else if(libro.isPosizionato(libro)){

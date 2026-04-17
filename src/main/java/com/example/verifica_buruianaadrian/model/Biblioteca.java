@@ -13,7 +13,14 @@ public class Biblioteca{
         this.listalibri = new ArrayList<>();
         this.listascaffale = new ArrayList<>();
     }
-
+    public Libro controlloCodice(String codiceISBN){
+        for(Libro a : listalibri){
+            if(codiceISBN.equals(a.getCodiceISBN())){
+                return a;
+            }
+        }
+        return null;
+    }
     public void setListalibri(ArrayList<Libro> listalibri) {
         this.listalibri = listalibri;
     }
